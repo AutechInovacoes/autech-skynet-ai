@@ -1,0 +1,20 @@
+{
+  "name": "Inteligência Fantasma — Matrix AI",
+  "short_name": "Autech",
+  "description": "Assistente neural Autech: núcleo neural por voz, pesquisa global em tempo real e projeção holográfica do Mundo Virtual.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030507",
+  "theme_color": "#030507",
+  "categories": ["productivity", "utilities", "education"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

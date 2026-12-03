@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Autech Matrix AI">
+  <rect width="512" height="512" rx="96" fill="#030507"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#27e6ff" stroke-width="14" opacity="0.9" stroke-dasharray="62 34"/>
+  <circle cx="256" cy="256" r="92" fill="none" stroke="#ff2a2a" stroke-width="12" opacity="0.95" stroke-dasharray="38 24"/>
+  <circle cx="256" cy="256" r="52" fill="#ff2a2a"/>
+  <circle cx="238" cy="238" r="16" fill="#ffffff" opacity="0.9"/>
+  <path d="M256 18v82M256 412v82M18 256h82M412 256h82" stroke="#27e6ff" stroke-width="10" opacity="0.55"/>
+  <path d="M112 112l58 58M400 112l-58 58M112 400l58-58M400 400l-58-58" stroke="#ff2a2a" stroke-width="8" opacity="0.5"/>
+</svg>
