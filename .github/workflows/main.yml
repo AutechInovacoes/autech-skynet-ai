@@ -29,9 +29,14 @@ jobs:
           SDK_ROOT="/usr/local/lib/android/sdk"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
-          echo "$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          echo "$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/cmdline-tools/16.0/bin:$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          SDKMANAGER=$(find "$SDK_ROOT" -name "sdkmanager" -type f -executable 2>/dev/null | head -n 1)
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null 2>&1 || true
+            "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-35" "build-tools;35.0.0" || true
+          else
+            echo "sdkmanager binary not found; using existing SDK components in $SDK_ROOT"
+          fi
 
       - name: Prepare web app and Capacitor Android
         run: |
@@ -56,7 +61,7 @@ jobs:
             const p = "android/app/src/main/AndroidManifest.xml";
             let xml = fs.readFileSync(p, "utf8");
             if (!xml.includes("android.permission.RECORD_AUDIO")) {
-              xml = xml.replace("<manifest", "<manifest xmlns:android=\"[http://schemas.android.com/apk/res/android](http://schemas.android.com/apk/res/android)\"");
+              xml = xml.replace("<manifest", "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"");
               xml = xml.replace(/<manifest([^>]*)>/, "<manifest$1>\n    <uses-permission android:name=\"android.permission.RECORD_AUDIO\" />");
               fs.writeFileSync(p, xml);
             }
