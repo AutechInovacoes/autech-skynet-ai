@@ -61,9 +61,8 @@ jobs:
             const p = "android/app/src/main/AndroidManifest.xml";
             let xml = fs.readFileSync(p, "utf8");
             if (!xml.includes("android.permission.RECORD_AUDIO")) {
-              xml = xml.replace("<manifest", "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"");
-              xml = xml.replace(/<manifest([^>]*)>/, "<manifest$1>\n    <uses-permission android:name=\"android.permission.RECORD_AUDIO\" />");
-              fs.writeFileSync(p, xml);
+              xml = xml.replace(/(<manifest\b[^>]*>)/, "$1\n    <uses-permission android:name=\"android.permission.RECORD_AUDIO\" />");
+              fs.writeFileSync(p, xml, "utf8");
             }
           '
 
