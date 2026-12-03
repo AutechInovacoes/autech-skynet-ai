@@ -50,7 +50,7 @@ jobs:
             const p = "android/app/src/main/AndroidManifest.xml";
             let xml = fs.readFileSync(p, "utf8");
             if (!xml.includes("android.permission.RECORD_AUDIO")) {
-              xml = xml.replace("<manifest", "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"");
+              xml = xml.replace("<manifest", "<manifest xmlns:android=\"[http://schemas.android.com/apk/res/android](http://schemas.android.com/apk/res/android)\"");
               xml = xml.replace(/<manifest([^>]*)>/, "<manifest$1>\n    <uses-permission android:name=\"android.permission.RECORD_AUDIO\" />");
               fs.writeFileSync(p, xml);
             }
@@ -67,14 +67,3 @@ jobs:
         with:
           name: matrix-ai-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-```[cite: 3, 4, 5]
-
-### Como concluir no GitHub agora
-1. Cola o YAML acima no editor de **`.github/workflows/main.yml`**[cite: 6].
-2. Clica em **Commit changes...** (botão verde no canto superior direito) e confirma o *commit* no *branch* `main`[cite: 6].
-3. Vai ao separador **Actions**, abre a execução **Build APK** e aguarda até ficar concluída[cite: 5, 6].
-4. Em **Artifacts**, descarrega **`matrix-ai-apk`** e extrai o **`app-debug.apk`**[cite: 5].
-
-> Nota: no teu repositório já existem `index.html`, `manifest.webmanifest`, `icon.svg` e `README.md`, mas não aparece `.github/workflows/build-apk.yml` na coluna lateral esquerda[cite: 6]. Ao gravar este `main.yml`, a pasta `.github/workflows` fica criada e o *build* arranca logo no *push* para `main`[cite: 5, 6]. Se quiseres que o ficheiro se chame `build-apk.yml` em vez de `main.yml`, podes alterar o nome no campo acima do editor antes de fazer *commit*[cite: 5, 6].
-
-Se o *workflow* der algum erro ao correr, cola aqui a mensagem do log do GitHub Actions para ajustarmos.
